@@ -6,9 +6,9 @@ module sccomp(clk,clrn,inst,pc,aluout,memout); //singlecyclecomputer
     output[31:0]    memout; //datamemoryoutput
     wire [31:0]     data; //datatodatamemory
     wire wmem; //writedatamemory
-    sccpucpu(clk,clrn,inst,memout,pc,wmem,aluout,data); //cpu
-    scinstmemimem(pc,inst); //instmemory
-    scdatamemdmem(clk,memout,data,aluout,wmem); //datamemory
+    sccpu cpu(clk,clrn,inst,memout,pc,wmem,aluout,data); //cpu
+    scinstmem imem(pc,inst); //instmemory
+    scdatamem dmem(clk,memout,data,aluout,wmem); //datamemory
 endmodule
 
 
@@ -61,21 +61,21 @@ module sccpu(clk,clrn,inst,mem,pc,wmem,alu,data);
     wire z; //alu,zerotag
 
     //control unit
-    sccu_dataflowcu(op,func,z,wmem,wreg, //controlunit
+    sccu_dataflow cu(op,func,z,wmem,wreg, //controlunit
     regrt,m2reg,aluc,shift,
     aluimm,pcsrc,jal,sext);
 
     //datapath
-    dff32i_point(npc,clk,clrn,pc); //pcregister
-    cla32pcplus4(pc,32’h4,1’b0,p4); //pc+4
-    cla32br_addr(p4,dis,1’b0,bpc); //branchtargetaddress
-    mux2x32alu_a(qa,sa,shift,alua); //aluinputa
-    mux2x32alu_b(qb,i32,aluimm,alub); //aluinputb
-    mux2x32alu_m(alu,mem,m2reg,r); //aluoutormem
-    mux2x32link (r,p4,jal,wd); //rorp4
-    mux2x5reg_wn(rd,rt,regrt,reg_dest); //rsorrt
-    mux4x32nextpc(p4,bpc,qa,jpc,pcsrc,npc); //nextpc
-    regfilerf(rs,rt,wd,wn,wreg,clk,clrn,qa,qb);//registerfile
-    alualunit(alua,alub,aluc,alu,z); //alu
+    dff32 i_point(npc,clk,clrn,pc); //pcregister
+    cla32 pcplus4(pc,32’h4,1’b0,p4); //pc+4
+    cla32 br_addr(p4,dis,1’b0,bpc); //branchtargetaddress
+    mux2x32 alu_a(qa,sa,shift,alua); //aluinputa
+    mux2x32 alu_b(qb,i32,aluimm,alub); //aluinputb
+    mux2x32 alu_m(alu,mem,m2reg,r); //aluoutormem
+    mux2x32 link (r,p4,jal,wd); //rorp4
+    mux2x5 reg_wn(rd,rt,regrt,reg_dest); //rsorrt
+    mux4x32 nextpc(p4,bpc,qa,jpc,pcsrc,npc); //nextpc
+    regfile rf(rs,rt,wd,wn,wreg,clk,clrn,qa,qb);//registerfile
+    alu alunit(alua,alub,aluc,alu,z); //alu
     assign data = qb; //regfileoutputportb
 endmodule
