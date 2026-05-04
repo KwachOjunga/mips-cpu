@@ -13,8 +13,8 @@ module sccu_dataflow(op, func, z, wmem, wreg, regrt, m2reg, aluc, shift, aluimm,
     output wmem; //write datamemory
 
     //decodeinstructions
-    wire rtype = ̃ |op; //rformat
-    wire i_add = rtype &func[5] &̃ func[4] &̃ func[3] &̃ func[2] &̃ func[1] &̃ func[0];
+    wire rtype = ~| op;
+    wire i_add = rtype &func[5] &~func[4] &~func[3] &~func[2] &~func[1] &~func[0];
     wire i_sub = rtype&func[5]&̃func[4]&̃func[3]&̃func[2]&func[1]&̃func[0];
     wire i_and = rtype&func[5]&̃func[4]&̃func[3]&func[2]&̃func[1]&̃func[0];
     wire i_or = rtype&func[5]&̃func[4]&̃func[3]&func[2]&̃func[1]&func[0];
