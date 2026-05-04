@@ -1,29 +1,29 @@
 module sccu_dataflow(op, func, z, wmem, wreg, regrt, m2reg, aluc, shift, aluimm, pcsrc, jal,sext); //controlunit
-    input [5:0] op, func; //op&func
-    input z; //aluzerotag
-    output[3:0] aluc; //aluoperationcontrol
-    output[1:0] pcsrc; //selectpcsource
-    output wreg; //writeregfile
-    output regrt; //destregnumberisrt
-    output m2reg; //instructionisanlw
-    output shift; //instructionisashift
-    output aluimm; //aluinputbisani32
-    output jal; //instructionisajal
-    output sext; //issignextension
-    output wmem; //writedatamemory
+    input [5:0] op, func; // op & func
+    input z; //alu zero tag
+    output[3:0] aluc; //alu operation control
+    output[1:0] pcsrc; //select pcsource
+    output wreg; //write regfile
+    output regrt; //dest regnumber isrt
+    output m2reg; //instruction is an lw
+    output shift; //instruction is a shift
+    output aluimm; //alu inputb is an i32
+    output jal; //instruction is a jal
+    output sext; //is sign extension
+    output wmem; //write datamemory
 
     //decodeinstructions
-    wirertype = ̃| op; //rformat
-    wire i_add = rtype &func[5] &func[4] &func[3] &func[2]&func[1]&func[0];
-    wire i_sub = rtype &func[5] &func[4]&func[3]&func[2]&func[1]&func[0];
-    wire i_and = rtype &func[5] &func[4]&func[3]&func[2]&func[1]&func[0];
-    wire i_or = rtype &func[5] &func[4]&func[3]&func[2]&func[1]&func[0];
-    wire i_xor = rtype &func[5]&func[4]&func[3]&func[2]&func[1]&func[0];
-    wire i_sll = rtype &func[5]&func[4]&func[3]&func[2]&func[1]&func[0];
-    wire i_srl = rtype &func[5]&func[4]&func[3]&func[2]&func[1]&func[0];
-    wire i_sra = rtype &̃&func[5]&func[4]&func[3]&func[2]&func[1]&func[0];
-    wire i_jr = rtype &̃&func[5]&func[4]&func[3]&func[2]&func[1]&func[0];
-    wire i_addi= ̃op[5] &̃ op[4]&op[3]&̃op[2]&̃op[1]&̃op[0]; //iformat
+    wire rtype = ̃ |op; //rformat
+    wire i_add = rtype &func[5] &̃ func[4] &̃ func[3] &̃ func[2] &̃ func[1] &̃ func[0];
+    wire i_sub = rtype&func[5]&̃func[4]&̃func[3]&̃func[2]&func[1]&̃func[0];
+    wire i_and = rtype&func[5]&̃func[4]&̃func[3]&func[2]&̃func[1]&̃func[0];
+    wire i_or = rtype&func[5]&̃func[4]&̃func[3]&func[2]&̃func[1]&func[0];
+    wire i_xor = rtype&func[5]&̃func[4]&̃func[3]&func[2]&func[1]&̃func[0];
+    wire i_sll = rtype&̃func[5]&̃func[4]&̃func[3]&̃func[2]&̃func[1]&̃func[0];
+    wire i_srl = rtype&̃func[5]&̃func[4]&̃func[3]&̃func[2]&func[1]&̃func[0];
+    wire i_sra = rtype&̃func[5]&̃func[4]&̃func[3]&̃func[2]&func[1]&func[0];
+    wire i_jr = rtype&̃func[5]&̃func[4]&func[3]&̃func[2]&̃func[1]&̃func[0];
+    wire i_addi= ̃op[5]&̃op[4]&op[3]&̃op[2]&̃op[1]&̃op[0]; //iformat
     wire i_andi= ̃op[5]&̃op[4]&op[3]&op[2]&̃op[1]&̃op[0];
     wire i_ori = ̃op[5]&̃op[4]&op[3]&op[2]&̃op[1]&op[0];
     wire i_xori= ̃op[5]&̃op[4]&op[3]&op[2]&op[1]&̃op[0];
@@ -31,9 +31,9 @@ module sccu_dataflow(op, func, z, wmem, wreg, regrt, m2reg, aluc, shift, aluimm,
     wire i_sw = op[5]&̃op[4]&op[3]&̃op[2]&op[1]&op[0];
     wire i_beq = ̃op[5]&̃op[4]&̃op[3]&op[2]&̃op[1]&̃op[0];
     wire i_bne = ̃op[5]&̃op[4]&̃op[3]&op[2]&̃op[1]&op[0];
-    wire i_lui = ̃op[5]&̃op[4]&op[3]&op[2]&op[1]&op[0];
-    wire i_j = ̃op[5]&̃op[4]&̃op[3]&̃op[2]&op[1]&̃op[0]; //jformat
-    wire i_jal = ̃op[5]&̃op[4]&̃op[3]&̃op[2]&op[1]&op[0];
+    wire i_lui = ̃op[5] &̃op[4] &op[3] &op[2] &op[1] & op[0];
+    wire i_j = ̃op[5] &̃ op[4] &̃ op[3] &̃ op[2] &op[1] &̃ op[0]; //jformat
+    wire i_jal = ̃ op[5] &̃ op[4] &̃ op[3] &̃ op[2] &op[1] &op[0];
 
     //generate control signals
     assign regrt = i_addi|i_andi|i_ori |i_xori|i_lw |i_lui;
