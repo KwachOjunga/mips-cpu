@@ -18,3 +18,13 @@ module regfile (rna, rnb, d, wn, we, clk, clrn, qa, qb); //32x32regfile
             if ((wn != 0) && we) //not reg[0] & enabled
                 register[wn] <= d; //write d to reg[wn]
 endmodule
+
+module dff32 (d, m_clk, clrn, q);
+    input [31:0] d;
+    input wire m_clk;
+    input wire clrn;
+    output [31:0] q;
+    always @ (negedge clrn or posedge m_clk)
+        if (!clrn) q <= 0;
+        else if (e) q <= d;
+endmodule
